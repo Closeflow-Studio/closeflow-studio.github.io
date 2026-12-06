@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASC 842 vs IFRS 16: Lease Accounting &amp; the GAAP Bridge</title>
+  <meta name="description" content="ASC 842 vs IFRS 16 compared: lease liability and ROU asset, the P&amp;L pattern of each, the US GAAP bridge, and a 48-month Excel schedule that ties out.">
+  <link rel="canonical" href="https://closeflow-studio.github.io/guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="CloseFlow Studio">
+  <meta name="theme-color" content="#0f1e36">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CloseFlow Studio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="ASC 842 vs IFRS 16: Lease Accounting &amp; the GAAP Bridge">
+  <meta property="og:description" content="ASC 842 vs IFRS 16 compared: lease liability and ROU asset, the P&amp;L pattern of each, the US GAAP bridge, and a 48-month Excel schedule that ties out.">
+  <meta property="og:url" content="https://closeflow-studio.github.io/guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html">
+  <meta property="og:image" content="https://closeflow-studio.github.io/assets/img/og-asc842-ifrs16.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ASC 842 vs IFRS 16: Lease Accounting &amp; the GAAP Bridge">
+  <meta name="twitter:description" content="ASC 842 vs IFRS 16 compared: lease liability and ROU asset, the P&amp;L pattern of each, the US GAAP bridge, and a 48-month Excel schedule that ties out.">
+  <meta name="twitter:image" content="https://closeflow-studio.github.io/assets/img/og-asc842-ifrs16.png">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ASC 842 vs IFRS 16: one lease schedule, two accounting worlds", "description": "ASC 842 vs IFRS 16 compared: lease liability and ROU asset, the P&amp;L pattern of each, the US GAAP bridge, and a 48-month Excel schedule that ties out.", "inLanguage": "en", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "CloseFlow Studio", "url": "https://closeflow-studio.github.io/"}, "publisher": {"@type": "Organization", "name": "CloseFlow Studio", "url": "https://closeflow-studio.github.io/", "logo": {"@type": "ImageObject", "url": "https://closeflow-studio.github.io/assets/img/logo-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://closeflow-studio.github.io/guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html"}, "image": "https://closeflow-studio.github.io/assets/img/og-asc842-ifrs16.png", "about": {"@type": "Thing", "name": "Lease accounting"}, "keywords": "ASC 842 IFRS 16 difference, lease accounting Excel schedule, ROU asset calculation, lease liability present value, US GAAP IFRS bridge"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://closeflow-studio.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://closeflow-studio.github.io/#guides"}, {"@type": "ListItem", "position": 3, "name": "ASC 842 vs IFRS 16: one lease schedule, two accounting worlds", "item": "https://closeflow-studio.github.io/guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which discount rate do I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use the rate implicit in the lease when it can be determined; otherwise use the lessee's incremental borrowing rate at commencement — the rate for a collateralised borrowing over a similar term in a similar economic environment. In practice most lessees use an IBR, and the number moves the liability materially, so document how it was set and apply it consistently, including on remeasurement."}}, {"@type": "Question", "name": "Do short leases still go on the balance sheet?", "acceptedAnswer": {"@type": "Answer", "text": "ASC 842 allows a practical expedient to keep leases of 12 months or less off the balance sheet and expense them straight-line. IFRS 16 exempts short-term leases (12 months or less) and low-value assets, but the low-value exemption is judged on the asset when new, not on its materiality to the financial statements, and it cannot be applied by class in the way many teams assume."}}, {"@type": "Question", "name": "Why is operating lease expense straight-line under US GAAP but not under IFRS?", "acceptedAnswer": {"@type": "Answer", "text": "A US GAAP operating lease produces a single straight-line lease cost in the income statement, with the ROU asset amortisation and interest effectively netted. IFRS 16 has one lessee model: every lease is a finance-style pattern — interest on the liability plus depreciation of the ROU asset — so total expense is front-loaded even though cash rent is level."}}, {"@type": "Question", "name": "How does the difference show up in a consolidation?", "acceptedAnswer": {"@type": "Answer", "text": "The group consolidates under one framework. If local books are IFRS and the parent reports US GAAP (or the reverse), the lease is a reconciling item: ROU asset, lease liability, current versus non-current split, retained earnings and the deferred tax effect all differ. Build the bridge at the lease level, with one row per lease and one column per difference, so each line is auditable."}}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/logo-128.png" alt="CloseFlow Studio logo" width="30" height="30">
+        <span>CloseFlow <em>Studio</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#templates">Templates</a>
+        <a href="../index.html#guides">Guides</a>
+        <a href="../index.html#licence">Licence</a>
+        <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/free-month-end-close-starter" rel="noopener">Free starter kit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span>/</span><a href="../index.html#guides">Guides</a><span>/</span>Lease accounting
+          </nav>
+          <h1>ASC 842 vs IFRS 16: one lease schedule, two accounting worlds</h1>
+          <p class="dek">Both standards put leases on the balance sheet. They part company on the income statement — and that difference is where consolidation packs break.</p>
+          <div class="article-meta">
+            <span><strong>CloseFlow Studio</strong> · built by a licensed US CPA</span>
+            <span>13 min read</span>
+            <span>Updated 6 December 2026</span>
+          </div>
+        </div>
+      </header>
+      <div class="article-body">
+        <div class="wrap">
+          <div class="prose">
+        <p>ASC 842 and IFRS 16 both did the same radical thing: they moved operating leases onto the balance sheet. Both created a right-of-use asset and a lease liability, both discount future payments, and both leave the cash rent unchanged. Then they part company on the income statement — and that difference is where consolidation packs, covenant tests and bonus plans quietly stop agreeing.</p>
+        <p>This guide builds one 48-month lease schedule that shows both frameworks side by side, then bridges them, so a group controller can explain to a US parent why the same lease produces two different operating profits.</p>
+
+        <h2>The one model that matters, in one line</h2>
+        <p>Under both standards the liability is the present value of the lease payments that are not yet paid, discounted at the rate implicit in the lease if it can be readily determined, otherwise at the lessee's incremental borrowing rate at commencement.</p>
+        <span class="formula">Lease liability (t0) = Σ [ payment(t) ÷ (1 + r)^t ]   for t = 1 … n
+
+ROU asset (t0)        = lease liability
+                      + initial direct costs
+                      + prepaid rent
+                      − lease incentives received</span>
+        <p>Everything after that is allocation. Each month the liability accretes interest at the discount rate and is reduced by the payment; the ROU asset is amortised. What differs is only <strong>how the resulting expense is presented and shaped</strong> — which is exactly what a buyer of financial statements reads first.</p>
+
+        <h2>Where the two standards diverge</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Topic</th><th>ASC 842 (US GAAP)</th><th>IFRS 16</th></tr></thead>
+            <tbody>
+              <tr><td>Lessee model</td><td>Dual: operating and finance leases</td><td>Single model: all leases are finance-style</td></tr>
+              <tr><td>Balance sheet</td><td>ROU asset and lease liability for both types</td><td>ROU asset and lease liability for all leases</td></tr>
+              <tr><td>P&amp;L shape</td><td>Operating: one straight-line lease cost. Finance: interest + amortisation</td><td>Interest on liability + depreciation of ROU, always</td></tr>
+              <tr><td>Total expense over the term</td><td>Equals total payments (operating)</td><td>Equals total payments</td></tr>
+              <tr><td>Timing of expense</td><td>Operating: level. Finance: front-loaded</td><td>Front-loaded, every lease</td></tr>
+              <tr><td>EBITDA</td><td>Operating lease cost sits above EBITDA</td><td>Only depreciation sits above; interest is below</td></tr>
+              <tr><td>Operating cash flow</td><td>Operating lease payments: all operating</td><td>Principal: financing. Interest: financing (policy choice)</td></tr>
+              <tr><td>Short-term relief</td><td>Practical expedient for leases ≤ 12 months</td><td>Exemption for ≤ 12 months, plus low-value assets</td></tr>
+              <tr><td>Index-linked payments</td><td>Remeasure when the index change takes effect</td><td>Same, with the original discount rate</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Three of those rows cause most of the work in practice: the EBITDA difference, the operating cash flow difference, and the fact that the same economics produce a different expense pattern even when the present value is identical.</p>
+
+        <h2>A worked example: 48 months, 10,000 a month, 6%</h2>
+        <p>Take a lease of 48 months at a level payment of 10,000 per month, commencing 1 January, with an incremental borrowing rate of 6% a year (0.5% a month). Ignore initial direct costs and incentives for a moment.</p>
+        <span class="formula">Present value  = 10,000 × [1 − (1.005)^−48] ÷ 0.005
+              = 10,000 × 42.5803
+              = 425,803   → ROU asset and lease liability at commencement
+
+Month 1, IFRS 16:
+  Interest on liability      425,803 × 0.5%  =  2,129
+  Depreciation of ROU        425,803 ÷ 48    =  8,871
+  Total expense                              = 10,999   (≠ cash rent 10,000)
+
+Month 1, ASC 842 operating lease:
+  Single lease cost, straight-line           = 10,000
+  of which interest accreted                 =  2,129
+  of which ROU amortisation (the plug)       =  7,871</span>
+        <p>Same lease, same rent, same liability. Under IFRS the month-one expense is <strong>999 higher</strong>, and EBITDA is <strong>1,129 higher</strong>, because only the depreciation line sits above EBITDA while the interest slips below it. Over 48 months the total expense is identical; the difference is entirely timing and presentation.</p>
+        <div class="callout gold"><strong>The sentence to remember:</strong> IFRS 16 makes EBITDA look better and net income look worse in the early years. If a covenant, a bonus target or a valuation multiple is defined on EBITDA, the same lease scores differently under the two frameworks — which is why the bridge has to be built at lease level, not estimated as a percentage.</div>
+
+        <h2>Building the 48-month schedule in Excel</h2>
+        <p>One row per month, one row per lease, and columns that read left to right in the order the accounting happens. The schedule below is the one that survives an audit review.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>#</th><th>Column</th><th>Formula logic</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Period, date</td><td>First of month, incremented from the commencement date</td></tr>
+              <tr><td>2</td><td>Opening liability</td><td>Prior closing; at t0 it is the present value</td></tr>
+              <tr><td>3</td><td>Interest</td><td>Opening liability × monthly rate</td></tr>
+              <tr><td>4</td><td>Payment</td><td>From the payment schedule, gross of any service charge</td></tr>
+              <tr><td>5</td><td>Principal</td><td>Payment − interest, floored at zero</td></tr>
+              <tr><td>6</td><td>Closing liability</td><td>Opening + interest − payment</td></tr>
+              <tr><td>7</td><td>ROU opening / depreciation / closing</td><td>Straight-line over the term, adjusted for modifications</td></tr>
+              <tr><td>8</td><td>Expense, IFRS 16</td><td>Interest + depreciation</td></tr>
+              <tr><td>9</td><td>Expense, ASC 842 operating</td><td>Total payments ÷ term (straight-line), subject to remeasurement</td></tr>
+              <tr><td>10</td><td>Variance</td><td>Column 8 − column 9: the bridge in one cell</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Then three checks, printed at the bottom of the schedule, because a lease schedule that does not tie is worse than no schedule:</p>
+        <ul class="checklist">
+          <li>Closing liability never negative, and exactly zero in the final month</li>
+          <li>ROU asset closing balance zero in the final month of the term</li>
+          <li>Sum of column 8 = sum of column 9 = total payments made</li>
+          <li>Opening liability + total interest − total principal = 0</li>
+          <li>Every remeasurement traced to a dated note (modification, extension, index change)</li>
+        </ul>
+
+        <h3>Remeasurement, in one paragraph and one row</h3>
+        <p>A change in the lease term, a purchase option that becomes reasonably certain, or an index change that takes effect all require remeasurement. For term and option changes, remeasure the liability at the revised discount rate at that date and adjust the ROU asset; for index-linked changes, use the discount rate that was already in place. Record each remeasurement as its own row with a date and a memo, then let the closing balances continue from the new number — never overwrite the earlier months, because the audit trail is the point.</p>
+
+        <h2>The bridge a group controller actually needs</h2>
+        <p>When local books are IFRS and the parent reports US GAAP (or the reverse), the lease becomes a reconciling item in six places. Build the bridge per lease, with one column per line, and let the totals roll into the consolidation pack.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Bridge line</th><th>What moves</th><th>Direction depends on</th></tr></thead>
+            <tbody>
+              <tr><td>ROU asset</td><td>Same at commencement; diverges after amortisation</td><td>Higher carrying value early under the framework with slower amortisation</td></tr>
+              <tr><td>Lease liability</td><td>Identical if payments and discount rate match</td><td>Only differs with remeasurement timing</td></tr>
+              <tr><td>Current / non-current split</td><td>Presentation of next-12-month principal</td><td>Framework and policy</td></tr>
+              <tr><td>Operating profit</td><td>Straight-line vs front-loaded expense</td><td>Higher early under ASC 842 operating</td></tr>
+              <tr><td>EBITDA</td><td>Interest below the line under IFRS 16</td><td>Higher early under IFRS 16</td></tr>
+              <tr><td>Deferred tax</td><td>Tax base is often cash rent, so the temporary difference follows the book pattern</td><td>DTA or DTL by jurisdiction and rate</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Add a column for the tax effect and one for FX if the lease is in a different functional currency: translate the liability at the closing rate and the expense at the average rate, and put the difference where your policy requires it. Multi-currency lease portfolios are where tidy schedules go to die, so build the currency column before the tenth lease, not after.</p>
+
+<div class="cta-box">
+  <div>
+    <p class="kicker">Template · $59</p>
+    <h3>Global HQ Reporting, Lease &amp; GAAP Bridge</h3>
+    <p>Monthly HQ pack for a foreign-invested entity: local books to US GAAP bridge, 10-lease ASC 842 / IFRS 16 schedules, deferred tax and FX.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/global-hq-lease-gaap" rel="noopener">Get it on Gumroad · $59</a>
+    <a class="btn btn-outline btn-sm" href="https://payhip.com/b/di64S" rel="noopener">Buy on Payhip · $59</a>
+  </div>
+</div>
+
+        <h2>Five mistakes worth avoiding</h2>
+        <ul>
+          <li><strong>Discounting at the wrong rate, or at a rate nobody can explain.</strong> The IBR decision moves the liability materially. Document how it was set — term, currency, collateral — and use the same method across the portfolio.</li>
+          <li><strong>Treating the low-value exemption as materiality.</strong> Under IFRS 16 the low-value test is applied to the asset when new, not to its significance to the statements, and the exemption is elected by class of underlying asset.</li>
+          <li><strong>Forgetting that a short lease can still be a lease.</strong> The ≤12-month expedient requires no purchase option that is reasonably certain to be exercised; a rolling lease with a de facto extension is not short.</li>
+          <li><strong>Leaving service charges inside the liability.</strong> Non-lease components that are not separated inflate the ROU asset and the interest expense — and, in a service-heavy property lease, that is not a rounding difference.</li>
+          <li><strong>Bridging at the total level.</strong> A group-level percentage adjustment is unverifiable and gets reversed by the auditor. Bridge lease by lease; the total is a sum.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <details>
+      <summary>Which discount rate do I use?</summary>
+      <div class="answer"><p>Use the rate implicit in the lease when it can be determined; otherwise use the lessee's incremental borrowing rate at commencement — the rate for a collateralised borrowing over a similar term in a similar economic environment. In practice most lessees use an IBR, and the number moves the liability materially, so document how it was set and apply it consistently, including on remeasurement.</p></div>
+    </details>
+    <details>
+      <summary>Do short leases still go on the balance sheet?</summary>
+      <div class="answer"><p>ASC 842 allows a practical expedient to keep leases of 12 months or less off the balance sheet and expense them straight-line. IFRS 16 exempts short-term leases (12 months or less) and low-value assets, but the low-value exemption is judged on the asset when new, not on its materiality to the financial statements, and it cannot be applied by class in the way many teams assume.</p></div>
+    </details>
+    <details>
+      <summary>Why is operating lease expense straight-line under US GAAP but not under IFRS?</summary>
+      <div class="answer"><p>A US GAAP operating lease produces a single straight-line lease cost in the income statement, with the ROU asset amortisation and interest effectively netted. IFRS 16 has one lessee model: every lease is a finance-style pattern — interest on the liability plus depreciation of the ROU asset — so total expense is front-loaded even though cash rent is level.</p></div>
+    </details>
+    <details>
+      <summary>How does the difference show up in a consolidation?</summary>
+      <div class="answer"><p>The group consolidates under one framework. If local books are IFRS and the parent reports US GAAP (or the reverse), the lease is a reconciling item: ROU asset, lease liability, current versus non-current split, retained earnings and the deferred tax effect all differ. Build the bridge at the lease level, with one row per lease and one column per difference, so each line is auditable.</p></div>
+    </details>
+  </div>
+
+        <div class="author-box">
+          <img src="../assets/img/logo-128.png" alt="" width="46" height="46">
+          <div>
+            <strong>CloseFlow Studio</strong>
+            <p>Written by a licensed US CPA who maintains lease, deferred tax and multi-entity reporting packs. The Global HQ toolkit referenced here carries a 10-lease, 48-month ASC 842 / IFRS 16 schedule with 12 automated tie-outs.</p>
+          </div>
+        </div>
+        <p class="disclaimer">This guide is educational and does not constitute audit, tax, legal or investment advice. ASC 842 is issued by the FASB and IFRS 16 by the IASB; CloseFlow Studio is not affiliated with either body. Apply the standards as adopted in your jurisdiction and confirm treatment with your auditor.</p>
+
+  <div class="next-reads">
+    <h2>Keep reading</h2>
+    <div class="guides">
+      <a class="guide-card" href="../guides/13-week-cash-flow-forecast-month-end-close.html">
+        
+        <div>
+          <h3>A 13-week cash flow forecast that survives month-end close</h3>
+          <p>Build a rolling 13-week cash forecast in Excel that reconciles to the close — and stops breaking every time an accrual posts.</p>
+        </div>
+        <div class="guide-meta">Cash flow · 11 min <span class="arrow">→</span></div>
+      </a>
+      <a class="guide-card" href="../guides/3-year-financial-model-runway-break-even.html">
+        
+        <div>
+          <h3>3-year financial model in Excel: runway, break-even and the scenario switch</h3>
+          <p>A 36-month model that balances, switches scenarios without breaking, and answers the two questions investors ask: when do you break even, and how long is the runway?</p>
+        </div>
+        <div class="guide-meta">Modeling · 12 min <span class="arrow">→</span></div>
+      </a>
+    </div>
+  </div>
+
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/img/logo-128.png" alt="" width="28" height="28">
+            CloseFlow Studio
+          </div>
+          <p style="margin:0 0 10px">Excel workbooks for month-end close, financial modeling, lease accounting and hospitality finance. Zero macros, tie-outs included, built by a licensed US CPA.</p>
+          <p style="margin:0;font-size:.82rem;color:#8b9ab1">Independent publisher. No trackers, no cookies, no analytics on this site.</p>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="../index.html#sox">Month-End Close &amp; Cash Flow</a></li>
+            <li><a href="../index.html#model">3-Year Financial Model</a></li>
+            <li><a href="../index.html#bundle">Finance Bundle</a></li>
+            <li><a href="../index.html#ghq">Global HQ &amp; Lease / GAAP</a></li>
+            <li><a href="../index.html#hosp">Hospitality USALI Dashboard</a></li>
+            <li><a href="../index.html#ai">AI Finance Automation Kit</a></li>
+            <li><a href="../index.html#pf">Personal Finance Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Guides</h3>
+          <ul>
+            <li><a href="../guides/13-week-cash-flow-forecast-month-end-close.html">13-week cash flow forecast</a></li>
+            <li><a href="../guides/3-year-financial-model-runway-break-even.html">3-year model, runway &amp; break-even</a></li>
+            <li><a href="../guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html">ASC 842 vs IFRS 16 lease schedule</a></li>
+            <li><a href="../guides/hotel-usali-month-end-close-revpar-gop.html">Hotel month-end close &amp; GOP</a></li>
+            <li><a href="../guides/personal-finance-net-worth-debt-payoff-excel.html">Net worth &amp; debt payoff</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Store</h3>
+          <ul>
+            <li><a href="https://closeflowstudio.gumroad.com" rel="noopener">Gumroad store</a></li>
+            <li><a href="https://payhip.com/closeflowstudio" rel="noopener">Payhip store</a></li>
+            <li><a href="https://www.pinterest.com/closeflowstudio/" rel="noopener">Pinterest</a></li>
+            <li><a href="../index.html#free">Free starter kit</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>© 2026 CloseFlow Studio. All rights reserved. Templates are licensed to one legal entity and one facility (personal finance templates: one household) per purchase; resale and redistribution are not permitted.</p>
+        <p>CloseFlow Studio is an independent publisher and is not affiliated with, endorsed by, or certified by FASB, the IFRS Foundation, HFTP, USALI, Microsoft or any hotel brand. USALI-aligned structures and industry-standard metrics are used descriptively. Nothing here is audit, tax, legal or investment advice; sample data is fictional.</p>
+        <p>Excel is a trademark of Microsoft Corporation. Google Sheets is a trademark of Google LLC.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

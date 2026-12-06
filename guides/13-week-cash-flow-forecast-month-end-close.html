@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13-Week Cash Flow Forecast in Excel (Month-End Close)</title>
+  <meta name="description" content="Build a 13-week cash flow forecast in Excel that reconciles to month-end close: aging-based receipts, payment terms, payroll calendars and weekly variance.">
+  <link rel="canonical" href="https://closeflow-studio.github.io/guides/13-week-cash-flow-forecast-month-end-close.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="CloseFlow Studio">
+  <meta name="theme-color" content="#0f1e36">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CloseFlow Studio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="13-Week Cash Flow Forecast in Excel (Month-End Close)">
+  <meta property="og:description" content="Build a 13-week cash flow forecast in Excel that reconciles to month-end close: aging-based receipts, payment terms, payroll calendars and weekly variance.">
+  <meta property="og:url" content="https://closeflow-studio.github.io/guides/13-week-cash-flow-forecast-month-end-close.html">
+  <meta property="og:image" content="https://closeflow-studio.github.io/assets/img/og-13-week-cash-flow.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="13-Week Cash Flow Forecast in Excel (Month-End Close)">
+  <meta name="twitter:description" content="Build a 13-week cash flow forecast in Excel that reconciles to month-end close: aging-based receipts, payment terms, payroll calendars and weekly variance.">
+  <meta name="twitter:image" content="https://closeflow-studio.github.io/assets/img/og-13-week-cash-flow.png">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "A 13-week cash flow forecast that survives month-end close", "description": "Build a 13-week cash flow forecast in Excel that reconciles to month-end close: aging-based receipts, payment terms, payroll calendars and weekly variance.", "inLanguage": "en", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "CloseFlow Studio", "url": "https://closeflow-studio.github.io/"}, "publisher": {"@type": "Organization", "name": "CloseFlow Studio", "url": "https://closeflow-studio.github.io/", "logo": {"@type": "ImageObject", "url": "https://closeflow-studio.github.io/assets/img/logo-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://closeflow-studio.github.io/guides/13-week-cash-flow-forecast-month-end-close.html"}, "image": "https://closeflow-studio.github.io/assets/img/og-13-week-cash-flow.png", "about": {"@type": "Thing", "name": "Cash flow"}, "keywords": "13-week cash flow forecast, cash flow forecast Excel, direct method cash flow, month-end close, 13-week cash flow template"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://closeflow-studio.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://closeflow-studio.github.io/#guides"}, {"@type": "ListItem", "position": 3, "name": "A 13-week cash flow forecast that survives month-end close", "item": "https://closeflow-studio.github.io/guides/13-week-cash-flow-forecast-month-end-close.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 13 weeks the right horizon?", "acceptedAnswer": {"@type": "Answer", "text": "Thirteen weeks is roughly one quarter, which matches how often many companies face a cash question from a lender, a landlord or a board. It is long enough to see a payroll-and-rent collision coming and short enough that most receipts and payments are already contracted, so the forecast can be direct rather than a projection of accounting ratios. Longer horizons belong in the 3-statement model; the 13-week file is the short-term liquidity view."}}, {"@type": "Question", "name": "Should the forecast start on the cash figure before or after the close?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the bank balance you can prove — the reconciled bank statement — and reconcile that to the general ledger cash account. The gap between them is usually in-transit items, uncleared checks or a bank fee you have not booked. If you forecast from a number you cannot trace to a bank statement, every week after it inherits the error."}}, {"@type": "Question", "name": "How do I handle a customer who pays late every month?", "acceptedAnswer": {"@type": "Answer", "text": "Do not forecast invoice dates; forecast collection dates by customer, using the aging buckets and their observed pay pattern. A customer whose 60-day bucket is always full should be forecast in the 60-day bucket, not at terms. Then keep a one-week buffer column so a single slip does not push payroll into a negative."}}, {"@type": "Question", "name": "What is the difference between this and a cash flow statement?", "acceptedAnswer": {"@type": "Answer", "text": "The statement of cash flows is a historical report prepared from the ledger, usually indirect method, for a closed period. The 13-week forecast is a forward-looking schedule of expected receipts and payments by week, prepared from open invoices, purchase orders, payroll calendars and debt schedules. One explains the past; the other decides whether you can make Friday's run."}}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/logo-128.png" alt="CloseFlow Studio logo" width="30" height="30">
+        <span>CloseFlow <em>Studio</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#templates">Templates</a>
+        <a href="../index.html#guides">Guides</a>
+        <a href="../index.html#licence">Licence</a>
+        <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/free-month-end-close-starter" rel="noopener">Free starter kit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span>/</span><a href="../index.html#guides">Guides</a><span>/</span>Cash flow
+          </nav>
+          <h1>A 13-week cash flow forecast that survives month-end close</h1>
+          <p class="dek">A direct-method forecast that reconciles to the close, rolls forward by itself, and shows the one number your board actually reads: next week's cash.</p>
+          <div class="article-meta">
+            <span><strong>CloseFlow Studio</strong> · built by a licensed US CPA</span>
+            <span>11 min read</span>
+            <span>Updated 6 December 2026</span>
+          </div>
+        </div>
+      </header>
+      <div class="article-body">
+        <div class="wrap">
+          <div class="prose">
+        <p>Every finance team has a version of this file somewhere: a spreadsheet that predicts cash for the next quarter, rebuilt from scratch each month because last month's version stopped agreeing with the bank. It breaks for a predictable reason — it was built as a revenue forecast, and cash does not move when revenue is recognised.</p>
+        <p>A 13-week cash flow forecast is a different instrument. It works from documents that already exist — open invoices, purchase orders, payroll calendars, loan schedules — and it lands in weeks, not months. Done properly it reconciles to your month-end close instead of arguing with it, rolls forward with a single change of date, and answers the only question a lender asks in a bad month: what is in the account next Friday?</p>
+
+        <h2>Why thirteen weeks, and why the direct method</h2>
+        <p>Thirteen weeks is about one quarter. It is long enough to see a payroll-and-rent collision coming, and short enough that almost everything in it is already contracted: invoices you have issued, orders you have placed, salaries you have promised. That is exactly the window where a direct forecast — receipts and payments listed one by one — is more accurate than any percentage-of-revenue model.</p>
+        <p>The indirect method is for reporting a period that has closed. It starts from profit and adjusts for non-cash items, which is the right answer to "why is profit not cash?" and the wrong tool for "can we pay the 15th?" A 13-week forecast therefore looks nothing like a cash flow statement. It looks like a bank statement with the future filled in.</p>
+        <blockquote><p>If your forecast cannot be traced to a specific invoice or a specific payment run, it is a hope with columns. The test is simple: for any line in week 6, you should be able to name the document behind it.</p></blockquote>
+
+        <h2>The five inputs</h2>
+
+        <h3>1. Opening cash you can prove</h3>
+        <p>Start from the reconciled bank balance, not the general ledger. Reconcile the bank statement to the cash account and list what sits in between: deposits in transit, uncleared checks, bank fees not yet booked. That list is not a nuisance — it is the first row of your forecast's reconciliation, and it is why the forecast and the close can agree even when the ledger does not match the bank.</p>
+
+        <h3>2. Receipts, by customer and aging bucket</h3>
+        <p>Do not forecast invoice due dates. Forecast when money arrives. Pull your accounts receivable aging and, for each significant customer, set a collection pattern from their observed behaviour:</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Customer bucket</th><th class="num">Share collected in terms</th><th class="num">Next 30 days</th><th class="num">31–60 days</th><th class="num">Over 60</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Enterprise, negotiated terms</td><td class="num">40%</td><td class="num">50%</td><td class="num">10%</td><td class="num">0%</td></tr>
+              <tr><td>Monthly retainer accounts</td><td class="num">85%</td><td class="num">15%</td><td class="num">0%</td><td class="num">0%</td></tr>
+              <tr><td>Small business, card on file</td><td class="num">95%</td><td class="num">5%</td><td class="num">0%</td><td class="num">0%</td></tr>
+              <tr><td>Government / public sector</td><td class="num">0%</td><td class="num">30%</td><td class="num">50%</td><td class="num">20%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Then apply those percentages to the open invoice balance by bucket, and spread the collected amount across the weeks it lands in. One customer with a full 60-day bucket, forecast at 30 days because "they promised", is the single most common cause of a forecast that fails in month two.</p>
+        <p>Add the receipts that are not invoices: deposits from new orders, tax refunds, insurance proceeds, interest. Each gets its own line with a reason in the notes column.</p>
+
+        <h3>3. Disbursements, by vendor and payment terms</h3>
+        <p>Group payables by the week they will actually be paid — which is not always the week they are due. Vendors with 30-day terms paid in a weekly run land in the next run after day 30. Card purchases settle on the card's statement cycle, not the purchase date, and that gap is often two to six weeks of float that a naive forecast misses entirely.</p>
+        <p>Include committed but uninvoiced costs. A signed purchase order for equipment is a payment, even if no invoice has arrived; an accrual in the close is not a payment at all. Keeping those two facts apart is what makes the bridge in the next section work.</p>
+
+        <h3>4. Payroll, tax and debt calendars</h3>
+        <p>Payroll belongs on its own block, fully loaded: gross wages, employer taxes, pension match, benefits, and any bonus or commission cycle. Then the taxes that arrive on their own schedule — withholding remittance, VAT/GST, corporate instalments — and debt service: principal, interest, lease payments, covenant fees.</p>
+        <p>Most cash shocks are a calendar collision, not a shortfall: a quarterly tax instalment, a three-payday month and an insurance renewal landing in the same week. Building these on a calendar rather than pro-rata is what lets you see the collision two months early.</p>
+
+        <h3>5. A buffer week</h3>
+        <p>Add a buffer column between the forecast and the closing balance. It is not a fudge factor; it is the line where you record known-but-unquantified items — a customer dispute, a delayed rebate, a repair you expect but have not quoted. When the buffer is repeatedly consumed, that is a signal about forecast quality, not about the buffer.</p>
+
+        <h2>Building the sheet in Excel</h2>
+        <p>One workbook, five areas, no macros. The structure below is what the working file uses, and it is deliberately boring so that a reviewer can follow it in a minute.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Sheet</th><th>Purpose</th><th>What to check</th></tr></thead>
+            <tbody>
+              <tr><td>Setup</td><td>Opening cash, week-1 date, entity, currency</td><td>Week headers recalculate from one date cell</td></tr>
+              <tr><td>Assumptions</td><td>Collection patterns, payment terms, payroll dates</td><td>Every assumption appears once</td></tr>
+              <tr><td>Forecast</td><td>Receipts, disbursements, net, closing cash by week</td><td>Closing cash rolls from opening cash</td></tr>
+              <tr><td>Actuals</td><td>Bank activity by week, imported or typed</td><td>Forecast vs actual variance per line</td></tr>
+              <tr><td>Reconciliation</td><td>Forecast opening cash to GL and bank</td><td>Difference reads 0.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Rolling week headers from a single date</h3>
+        <p>Put the week-1 start date in one cell on Setup and derive everything from it. Then rolling the forecast forward a week is one edit, not thirteen.</p>
+        <span class="formula">B4: =Setup!$C$5            (week 1 start)
+C4: =B4+7                  (week 2 start, copied across)
+B3: ="W"&amp;COLUMN()-1         (week label)
+
+Closing cash:  =B40 + SUM(B10:B20) - SUM(B25:B35)</span>
+        <p>Label the columns with both the week number and the ending date. When someone forwards the file, "W7 · 22 Jan" removes the ambiguity that "week 7" creates.</p>
+
+        <h3>Collections driven by the aging buckets</h3>
+        <p>Keep one row per customer group, with the four collection percentages on the Assumptions sheet, and use <code>SUMPRODUCT</code> against the aging balance. Changing a pattern then changes every week at once, and the audit trail is a single number someone can argue with — which is exactly what you want.</p>
+        <span class="formula">Collections, week 1:
+=SUMPRODUCT(AR_current, pct_terms) + SUMPRODUCT(AR_30, pct_31_60) ...
+
+Simpler and more readable: one column per bucket,
+=AR!C12*Assumptions!$D$8
+copied down the customer list, then summed per week.</span>
+
+        <h2>Making it agree with the close</h2>
+        <p>The forecast and the close should meet at exactly one number: cash at the start of week 1. The gap between a closed month and a cash forecast is not an error — it is a list of known differences, and writing them down is the whole reconciliation.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Item</th><th>Hits profit?</th><th>Hits cash?</th><th>Where it lives in the forecast</th></tr></thead>
+            <tbody>
+              <tr><td>Accrued expense, not yet invoiced</td><td>Yes, this month</td><td>When paid</td><td>Disbursements, vendor block, forecast week</td></tr>
+              <tr><td>Prepaid insurance</td><td>Straight-line</td><td>One lump on renewal</td><td>Renewal date, full amount</td></tr>
+              <tr><td>Deferred revenue</td><td>Released over time</td><td>Received up front</td><td>Receipts, already in opening cash</td></tr>
+              <tr><td>Depreciation</td><td>Yes</td><td>Never</td><td>Not in the forecast at all</td></tr>
+              <tr><td>Card spend not yet settled</td><td>Yes, on purchase</td><td>Statement settlement date</td><td>Card settlement line, not purchase line</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Put a small reconciliation block at the top of the forecast: bank balance from the statement, plus deposits in transit, minus uncleared checks, equals GL cash, equals the forecast's opening balance. If that chain has a break, fix it before reading any week. A forecast built on an unproven opening balances forward every error for thirteen weeks.</p>
+
+<div class="cta-box">
+  <div>
+    <p class="kicker">Template · $49</p>
+    <h3>US GAAP &amp; SOX-Ready Month-End Close + 13-Week Cash Flow</h3>
+    <p>A close pack a controller can hand to an auditor: accruals, prepaids, balance-sheet recs, 13 tie-outs, 33 SOX controls and a rolling 13-week cash forecast.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/us-gaap-sox-toolkit" rel="noopener">Get it on Gumroad · $49</a>
+    <a class="btn btn-outline btn-sm" href="https://payhip.com/b/3Pshz" rel="noopener">Buy on Payhip · $49</a>
+  </div>
+</div>
+
+        <h2>The weekly routine that keeps it honest</h2>
+        <p>A forecast nobody compares to reality decays into fiction within a month. The discipline is small and weekly:</p>
+        <ol>
+          <li><strong>Monday:</strong> download bank activity for the closed week and paste it into Actuals, by line where possible.</li>
+          <li><strong>Variance review:</strong> every line off by more than a set threshold gets a one-line explanation — timing, amount, or missing.</li>
+          <li><strong>Roll:</strong> advance the week-1 date, re-check the buffer, and re-read the closing cash for weeks 4, 8 and 13.</li>
+          <li><strong>Flag:</strong> if any week goes below the minimum operating cash you have defined, that week is now the agenda for the week's management conversation.</li>
+        </ol>
+        <p>Track two quality numbers: the percentage of lines that landed within their week, and the average absolute error on closing cash four weeks out. They are unglamorous and they are the difference between a forecast people trust and a spreadsheet people politely ignore.</p>
+
+        <h2>Seven mistakes that make the file useless</h2>
+        <ul>
+          <li><strong>Forecasting revenue recognised instead of cash received.</strong> The most common error, and the one that makes a profitable company run out of money.</li>
+          <li><strong>Forgetting employer payroll taxes and pension match.</strong> Usually 10–20% of gross payroll, arriving on the same day.</li>
+          <li><strong>Hardcoding dates.</strong> A forecast with typed week labels cannot be rolled, so it gets rebuilt and the rebuild loses the history.</li>
+          <li><strong>Netting card spend at purchase.</strong> The float is real, but only if you forecast the settlement date.</li>
+          <li><strong>One line called "other receipts".</strong> If it is material enough to be a line, name the customer.</li>
+          <li><strong>Ignoring customer concentration.</strong> If one customer is 30% of receipts, model them separately and show a slip scenario.</li>
+          <li><strong>No minimum cash rule.</strong> A forecast with no floor cannot tell you when to act; it only tells you when it is too late.</li>
+        </ul>
+
+        <h3>The forecast checklist</h3>
+        <ul class="checklist">
+          <li>Opening cash reconciled to the bank statement, with in-transit items listed</li>
+          <li>Receipts built from AR aging, by customer group, using observed patterns</li>
+          <li>Disbursements by vendor terms, with card settlements on statement dates</li>
+          <li>Payroll fully loaded, on actual pay dates, including a three-payday month</li>
+          <li>Tax instalments and filings on their statutory calendar</li>
+          <li>Debt service and lease payments on their schedules</li>
+          <li>Buffer column for known-but-unquantified items</li>
+          <li>Minimum operating cash defined, and weeks below it highlighted</li>
+          <li>Forecast vs actual reviewed weekly, with explanations for large variances</li>
+          <li>Week headers derived from a single date cell</li>
+          <li>Reconciliation block ties to 0.00</li>
+          <li>One owner, named on the file</li>
+        </ul>
+
+<div class="cta-box">
+  <div>
+    <p class="kicker">Free download</p>
+    <h3>US GAAP &amp; SOX Month-End Close Starter Kit</h3>
+    <p>Three live working papers from the $49 toolkit: the close checklist, the tie-out summary and the first weeks of the cash forecast.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/free-month-end-close-starter" rel="noopener">Get the free kit</a>
+    <a class="btn btn-outline btn-sm" href="https://payhip.com/b/yGrvl" rel="noopener">Also on Payhip</a>
+  </div>
+</div>
+
+        <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <details>
+      <summary>Is 13 weeks the right horizon?</summary>
+      <div class="answer"><p>Thirteen weeks is roughly one quarter, which matches how often many companies face a cash question from a lender, a landlord or a board. It is long enough to see a payroll-and-rent collision coming and short enough that most receipts and payments are already contracted, so the forecast can be direct rather than a projection of accounting ratios. Longer horizons belong in the 3-statement model; the 13-week file is the short-term liquidity view.</p></div>
+    </details>
+    <details>
+      <summary>Should the forecast start on the cash figure before or after the close?</summary>
+      <div class="answer"><p>Start with the bank balance you can prove — the reconciled bank statement — and reconcile that to the general ledger cash account. The gap between them is usually in-transit items, uncleared checks or a bank fee you have not booked. If you forecast from a number you cannot trace to a bank statement, every week after it inherits the error.</p></div>
+    </details>
+    <details>
+      <summary>How do I handle a customer who pays late every month?</summary>
+      <div class="answer"><p>Do not forecast invoice dates; forecast collection dates by customer, using the aging buckets and their observed pay pattern. A customer whose 60-day bucket is always full should be forecast in the 60-day bucket, not at terms. Then keep a one-week buffer column so a single slip does not push payroll into a negative.</p></div>
+    </details>
+    <details>
+      <summary>What is the difference between this and a cash flow statement?</summary>
+      <div class="answer"><p>The statement of cash flows is a historical report prepared from the ledger, usually indirect method, for a closed period. The 13-week forecast is a forward-looking schedule of expected receipts and payments by week, prepared from open invoices, purchase orders, payroll calendars and debt schedules. One explains the past; the other decides whether you can make Friday's run.</p></div>
+    </details>
+  </div>
+
+        <div class="author-box">
+          <img src="../assets/img/logo-128.png" alt="" width="46" height="46">
+          <div>
+            <strong>CloseFlow Studio</strong>
+            <p>Written by a licensed US CPA who builds and reviews close packs, cash forecasts and reporting models. The templates referenced here are sold as working files, with the checks visible.</p>
+          </div>
+        </div>
+        <p class="disclaimer">This guide is educational and does not constitute audit, tax, legal or investment advice. Definitions and thresholds vary by lender, auditor and jurisdiction; confirm what your own covenant or reporting framework requires. Sample figures are illustrative and fictional.</p>
+
+  <div class="next-reads">
+    <h2>Keep reading</h2>
+    <div class="guides">
+      <a class="guide-card" href="../guides/3-year-financial-model-runway-break-even.html">
+        
+        <div>
+          <h3>3-year financial model in Excel: runway, break-even and the scenario switch</h3>
+          <p>A 36-month model that balances, switches scenarios without breaking, and answers the two questions investors ask: when do you break even, and how long is the runway?</p>
+        </div>
+        <div class="guide-meta">Modeling · 12 min <span class="arrow">→</span></div>
+      </a>
+      <a class="guide-card" href="../guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html">
+        
+        <div>
+          <h3>ASC 842 vs IFRS 16: one lease schedule, two accounting worlds</h3>
+          <p>The same lease produces different P&amp;L under US GAAP and IFRS. Build one 48-month schedule that shows both, and a bridge your group controller can follow.</p>
+        </div>
+        <div class="guide-meta">Lease accounting · 13 min <span class="arrow">→</span></div>
+      </a>
+    </div>
+  </div>
+
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/img/logo-128.png" alt="" width="28" height="28">
+            CloseFlow Studio
+          </div>
+          <p style="margin:0 0 10px">Excel workbooks for month-end close, financial modeling, lease accounting and hospitality finance. Zero macros, tie-outs included, built by a licensed US CPA.</p>
+          <p style="margin:0;font-size:.82rem;color:#8b9ab1">Independent publisher. No trackers, no cookies, no analytics on this site.</p>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="../index.html#sox">Month-End Close &amp; Cash Flow</a></li>
+            <li><a href="../index.html#model">3-Year Financial Model</a></li>
+            <li><a href="../index.html#bundle">Finance Bundle</a></li>
+            <li><a href="../index.html#ghq">Global HQ &amp; Lease / GAAP</a></li>
+            <li><a href="../index.html#hosp">Hospitality USALI Dashboard</a></li>
+            <li><a href="../index.html#ai">AI Finance Automation Kit</a></li>
+            <li><a href="../index.html#pf">Personal Finance Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Guides</h3>
+          <ul>
+            <li><a href="../guides/13-week-cash-flow-forecast-month-end-close.html">13-week cash flow forecast</a></li>
+            <li><a href="../guides/3-year-financial-model-runway-break-even.html">3-year model, runway &amp; break-even</a></li>
+            <li><a href="../guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html">ASC 842 vs IFRS 16 lease schedule</a></li>
+            <li><a href="../guides/hotel-usali-month-end-close-revpar-gop.html">Hotel month-end close &amp; GOP</a></li>
+            <li><a href="../guides/personal-finance-net-worth-debt-payoff-excel.html">Net worth &amp; debt payoff</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Store</h3>
+          <ul>
+            <li><a href="https://closeflowstudio.gumroad.com" rel="noopener">Gumroad store</a></li>
+            <li><a href="https://payhip.com/closeflowstudio" rel="noopener">Payhip store</a></li>
+            <li><a href="https://www.pinterest.com/closeflowstudio/" rel="noopener">Pinterest</a></li>
+            <li><a href="../index.html#free">Free starter kit</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>© 2026 CloseFlow Studio. All rights reserved. Templates are licensed to one legal entity and one facility (personal finance templates: one household) per purchase; resale and redistribution are not permitted.</p>
+        <p>CloseFlow Studio is an independent publisher and is not affiliated with, endorsed by, or certified by FASB, the IFRS Foundation, HFTP, USALI, Microsoft or any hotel brand. USALI-aligned structures and industry-standard metrics are used descriptively. Nothing here is audit, tax, legal or investment advice; sample data is fictional.</p>
+        <p>Excel is a trademark of Microsoft Corporation. Google Sheets is a trademark of Google LLC.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

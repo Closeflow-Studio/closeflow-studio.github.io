@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Year Financial Model in Excel: Runway &amp; Break-Even</title>
+  <meta name="description" content="Build a 3-year financial model in Excel that balances: driver-based revenue, fully loaded hiring, runway and break-even, and a scenario switch that holds.">
+  <link rel="canonical" href="https://closeflow-studio.github.io/guides/3-year-financial-model-runway-break-even.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="CloseFlow Studio">
+  <meta name="theme-color" content="#0f1e36">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CloseFlow Studio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="3-Year Financial Model in Excel: Runway &amp; Break-Even">
+  <meta property="og:description" content="Build a 3-year financial model in Excel that balances: driver-based revenue, fully loaded hiring, runway and break-even, and a scenario switch that holds.">
+  <meta property="og:url" content="https://closeflow-studio.github.io/guides/3-year-financial-model-runway-break-even.html">
+  <meta property="og:image" content="https://closeflow-studio.github.io/assets/img/og-3-year-model.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3-Year Financial Model in Excel: Runway &amp; Break-Even">
+  <meta name="twitter:description" content="Build a 3-year financial model in Excel that balances: driver-based revenue, fully loaded hiring, runway and break-even, and a scenario switch that holds.">
+  <meta name="twitter:image" content="https://closeflow-studio.github.io/assets/img/og-3-year-model.png">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "3-year financial model in Excel: runway, break-even and the scenario switch", "description": "Build a 3-year financial model in Excel that balances: driver-based revenue, fully loaded hiring, runway and break-even, and a scenario switch that holds.", "inLanguage": "en", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "CloseFlow Studio", "url": "https://closeflow-studio.github.io/"}, "publisher": {"@type": "Organization", "name": "CloseFlow Studio", "url": "https://closeflow-studio.github.io/", "logo": {"@type": "ImageObject", "url": "https://closeflow-studio.github.io/assets/img/logo-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://closeflow-studio.github.io/guides/3-year-financial-model-runway-break-even.html"}, "image": "https://closeflow-studio.github.io/assets/img/og-3-year-model.png", "about": {"@type": "Thing", "name": "Modeling"}, "keywords": "3 year financial model Excel, runway calculation, break-even analysis, financial model template, scenario analysis Excel"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://closeflow-studio.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://closeflow-studio.github.io/#guides"}, {"@type": "ListItem", "position": 3, "name": "3-year financial model in Excel: runway, break-even and the scenario switch", "item": "https://closeflow-studio.github.io/guides/3-year-financial-model-runway-break-even.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Runway: should it use net burn or gross burn?", "acceptedAnswer": {"@type": "Answer", "text": "Use net burn — cash out minus cash in — for a business with revenue, because gross burn overstates urgency and leads to cutting before it is needed. For a pre-revenue company the two are nearly the same. Either way, state the definition on the sheet, and show runway in months from a fixed start date so two versions of the model can be compared."}}, {"@type": "Question", "name": "What counts as break-even?", "acceptedAnswer": {"@type": "Answer", "text": "Pick one and label it: (a) contribution break-even, where gross profit covers fixed cash costs; (b) EBITDA break-even, where operating profit before interest, tax, depreciation and amortisation reaches zero; (c) cash break-even, where operating cash flow is zero after working capital and capex. The month differs between them, often by a quarter or more, and quoting the wrong one is how a model loses credibility in a diligence call."}}, {"@type": "Question", "name": "How do I switch scenarios without breaking formulas?", "acceptedAnswer": {"@type": "Answer", "text": "Keep every scenario's assumptions on one assumptions sheet in blocks, give each block a scenario name, and use INDEX/MATCH against a single toggle cell to pull the active values into the working sheets. Never duplicate the model per scenario and never hardcode a value over a formula — a hardcoded cell is how a model silently stops being a model."}}, {"@type": "Question", "name": "Why does my balance sheet not balance?", "acceptedAnswer": {"@type": "Answer", "text": "Almost always one of four things: retained earnings not linked to the P&amp;L, working capital captured in the cash flow but not in the balance sheet, capex and depreciation on different schedules, or a debt draw recorded as income. Build the check cell on day one — assets minus liabilities minus equity — and refuse to trust any output until it reads 0.00 in every month and every scenario."}}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/logo-128.png" alt="CloseFlow Studio logo" width="30" height="30">
+        <span>CloseFlow <em>Studio</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#templates">Templates</a>
+        <a href="../index.html#guides">Guides</a>
+        <a href="../index.html#licence">Licence</a>
+        <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/free-month-end-close-starter" rel="noopener">Free starter kit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span>/</span><a href="../index.html#guides">Guides</a><span>/</span>Modeling
+          </nav>
+          <h1>3-year financial model in Excel: runway, break-even and the scenario switch</h1>
+          <p class="dek">Most three-year models fail on arithmetic, not ambition. Here is the structure that keeps the balance sheet at zero and makes Base, Bull and Bear a single toggle.</p>
+          <div class="article-meta">
+            <span><strong>CloseFlow Studio</strong> · built by a licensed US CPA</span>
+            <span>12 min read</span>
+            <span>Updated 6 December 2026</span>
+          </div>
+        </div>
+      </header>
+      <div class="article-body">
+        <div class="wrap">
+          <div class="prose">
+        <p>A three-year model is not a forecast. Nobody believes month 31. It is a machine for testing what has to be true: how many customers, at what price, with which hires, before the cash runs out and before the business pays for itself. The output that gets used is never the revenue line — it is the runway, the break-even month, and the switch that shows what happens when the plan slips by a quarter.</p>
+        <p>Most three-year models fail on arithmetic rather than ambition. They balance in year one, drift in year two, and by year three the balance sheet is out by an amount nobody can explain. The structure below is built so that cannot happen quietly: one direction of flow, one assumptions sheet, one scenario toggle, and a check cell that has to read 0.00 before the file is worth reading.</p>
+
+        <h2>The three questions, and the number each one needs</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Question</th><th>Metric</th><th>Where it is decided</th></tr></thead>
+            <tbody>
+              <tr><td>How long does the cash last?</td><td>Runway in months from a fixed start</td><td>Cash flow sheet, net burn, opening cash</td></tr>
+              <tr><td>When does the business pay for itself?</td><td>Break-even month (define which one)</td><td>P&amp;L, contribution margin, fixed costs</td></tr>
+              <tr><td>What has to be true for that to happen?</td><td>Drivers: price, volume, churn, hire timing</td><td>Assumptions, unit economics</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Write those three answers on the dashboard sheet, at the top, in words. A model whose headline is a chart of revenue is a presentation; a model whose headline is "18 months of runway, break-even in month 27, requires 34% gross margin and 12 hires" is a decision tool.</p>
+
+        <h2>Structure: nine sheets, one direction of flow</h2>
+        <p>Every sheet reads from the ones before it and writes to the ones after. Nothing loops back, because a circular reference is how a model becomes unmaintainable at exactly the moment it is most needed.</p>
+        <ol>
+          <li><strong>Start here</strong> — how to use the file, which cells to fill, what not to delete.</li>
+          <li><strong>Assumptions</strong> — scenario blocks, drivers, hire plan, terms, tax rate.</li>
+          <li><strong>Revenue &amp; unit economics</strong> — volume × price, cohort or funnel logic, gross margin build.</li>
+          <li><strong>People &amp; costs</strong> — fully loaded payroll by role and start month, COGS, opex by category.</li>
+          <li><strong>P&amp;L, 36 months</strong> — from revenue to net income, monthly, with annual totals.</li>
+          <li><strong>Cash flow &amp; runway</strong> — EBITDA to operating cash, working capital, capex, financing.</li>
+          <li><strong>Balance sheet &amp; checks</strong> — assets, liabilities, equity, and the difference cell.</li>
+          <li><strong>Break-even &amp; sensitivity</strong> — BEP month by definition, and a two-way data table.</li>
+          <li><strong>Dashboard</strong> — the four numbers from the top of this article, plus three charts.</li>
+        </ol>
+
+        <h2>Revenue built from drivers, not from a growth rate</h2>
+        <p>A revenue line that grows 8% a month is an opinion. A revenue line built from customers, price and churn is a set of assumptions someone can challenge — which is the point of putting a model in front of an investor or a bank.</p>
+        <span class="formula">New customers (m)   = leads × conversion
+Active customers    = prior active + new − churned
+Churned (m)         = prior active × monthly churn %
+Revenue (m)         = active × price × (1 − discount %)
+Gross profit (m)    = revenue × gross margin %
+Contribution (m)    = gross profit − variable cost to serve</span>
+        <p>Keep the drivers on the Assumptions sheet in a block per scenario, and let the working sheets pull the active values. Then a change in churn flows through 36 months of revenue, margin, cash and runway without anyone editing a formula.</p>
+        <p>For a services or subscription business, add a cohort table: a new cohort each month with its own retention curve. It is the only structure that shows the difference between growth and churn that happens to be smaller than growth.</p>
+
+        <h2>Costs: fully loaded, on the month they start</h2>
+        <p>Hiring is where three-year models usually break, because a hire is entered as an annual salary in the year they join and as nothing in the month they actually start. Build a people block instead:</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Input</th><th>Typical treatment</th><th>Why it matters</th></tr></thead>
+            <tbody>
+              <tr><td>Base salary</td><td>Monthly, from the start month</td><td>Part-year cost, not annual</td></tr>
+              <tr><td>Employer taxes</td><td>10–20% of salary by jurisdiction</td><td>Arrives with every payroll run</td></tr>
+              <tr><td>Pension / 401(k) match</td><td>% of salary, from eligibility month</td><td>Often starts 3 months late</td></tr>
+              <tr><td>Benefits &amp; insurance</td><td>Per head per month</td><td>Does not scale with salary</td></tr>
+              <tr><td>Recruiting &amp; onboarding</td><td>One-off in the month before start</td><td>Cash before productivity</td></tr>
+              <tr><td>Productivity ramp</td><td>0–60% contribution for 3 months</td><td>The gap between hire and output</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Cost of goods and operating expenses then attach to drivers where they can: hosting per active account, payment fees as a percentage of collected revenue, support cost per ticket. Costs that cannot attach to a driver stay as a fixed monthly amount — and get a line in the sensitivity table, because they are the ones that do not flex when the plan slips.</p>
+
+        <h2>Runway: the arithmetic, and the one trap</h2>
+        <p>Runway is how many months of cash are left at the current net burn, from a stated start date:</p>
+        <span class="formula">Net burn (m)   = cash out (operating) − cash in (operating)
+Runway (months)= closing cash at start ÷ average net burn of the last 3 months</span>
+        <p>Three things are worth being pedantic about. First, runway from a fixed date, not "from today", so two versions of the model can be compared. Second, net burn, not gross burn, for any business with revenue — gross burn overstates urgency and starts cuts that did not need to happen. Third, cash, not EBITDA: a company can have positive EBITDA and negative cash for a year if receivables grow faster than payables.</p>
+        <p>Also model the financing events explicitly — a round, a drawdown, a grant — as their own rows with their own month. A runway number that silently assumes money arrives is the most expensive kind of optimism.</p>
+
+        <h2>Break-even: say which one you mean</h2>
+        <p>Three different break-evens are routinely confused in the same conversation, and they arrive months apart.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Definition</th><th>Formula</th><th>What it answers</th></tr></thead>
+            <tbody>
+              <tr><td>Contribution break-even (units)</td><td>Fixed costs ÷ (price − variable cost per unit)</td><td>How much you must sell to cover the structure</td></tr>
+              <tr><td>EBITDA break-even (month)</td><td>First month where operating profit ≥ 0</td><td>When the business stops consuming its own margin</td></tr>
+              <tr><td>Cash break-even (month)</td><td>First month where operating cash flow ≥ 0 after working capital and capex</td><td>When it stops needing funding</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Compute all three, label them on the dashboard, and quote the one your audience cares about. A bank wants cash break-even; an investor often wants contribution margin and a path to EBITDA; an operator needs the unit number to know what to sell this week.</p>
+
+<div class="cta-box">
+  <div>
+    <p class="kicker">Template · $29</p>
+    <h3>3-Year Financial Model, Runway &amp; Break-Even</h3>
+    <p>36 months of P&amp;L, cash, balance sheet and break-even with Base/Bull/Bear switches — and a balance-sheet check that has to read 0.00.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/3-year-financial-model" rel="noopener">Get it on Gumroad · $29</a>
+    <a class="btn btn-outline btn-sm" href="https://payhip.com/b/EXfBT" rel="noopener">Buy on Payhip · $29</a>
+  </div>
+</div>
+
+        <h2>The scenario switch that does not break anything</h2>
+        <p>Three scenarios, one model. Duplicating the workbook per scenario is how versions of the truth multiply; hardcoding a value over a formula is how a model quietly stops being a model. Instead, put each scenario's assumptions in a labelled block and pull the active block with a single toggle.</p>
+        <span class="formula">Setup!C3            = scenario toggle: "Base" | "Bull" | "Bear"
+Lookup column        = MATCH(Setup!$C$3, ScenarioNames, 0)
+
+Growth (m) = INDEX(GrowthBase, 1, LookupColumn)
+Churn (m)  = INDEX(ChurnBlock, 1, LookupColumn)
+Price      = INDEX(PriceBlock, 1, LookupColumn)</span>
+        <p>Give the toggle a data-validation list so it cannot be mistyped, colour the active scenario cells, and add a line on the dashboard that prints the scenario name in plain text. A printed pack that does not say which scenario it shows is a liability.</p>
+        <p>Then build the switch test into the file: change the toggle to Bear, and the balance sheet check must still read 0.00 in every month. If it does not, the scenario block is missing a driver that another sheet depends on — a bug worth finding before an investor finds it.</p>
+
+        <h2>The balance sheet that has to read 0.00</h2>
+        <p>One cell, on its own row, visible on the dashboard: assets minus liabilities minus equity. It must be zero in every month of every scenario. When it is not, the cause is almost always one of five things:</p>
+        <ul>
+          <li><strong>Retained earnings not linked to the P&amp;L.</strong> The P&amp;L changed, the equity roll did not.</li>
+          <li><strong>Working capital in the cash flow but not the balance sheet.</strong> Receivables move in one place and not the other.</li>
+          <li><strong>Capex and depreciation on different schedules.</strong> Assets grow by capex and shrink by depreciation; both must be there, monthly.</li>
+          <li><strong>Debt draw treated as income.</strong> It is a liability, and its interest is a cost.</li>
+          <li><strong>A plug.</strong> Someone balanced it with a "suspense" row. Find it, delete it, and fix the real cause — a plug is a deferred error with a nice name.</li>
+        </ul>
+        <p>Build the check before building the model. It takes ten minutes and saves the week you would otherwise spend hunting a 0.37 difference in month 26.</p>
+
+        <h2>Sensitivity, and the sanity checks worth running</h2>
+        <p>A two-way table is enough: price or volume on one axis, churn or hire timing on the other, with runway or break-even month as the output. It answers the question a single-point model cannot — how wrong can we be before the plan stops working?</p>
+        <p>Then run these five checks before anyone else sees the file:</p>
+        <ul class="checklist">
+          <li>Balance sheet difference 0.00 in all 36 months, in all three scenarios</li>
+          <li>Cash flow closing balance equals the balance sheet cash line every month</li>
+          <li>No hardcoded numbers inside the P&amp;L, cash flow or balance sheet (assumptions only)</li>
+          <li>Revenue at month 36 is explainable in one sentence from the drivers</li>
+          <li>Runway and break-even quoted in months, with the definition and the start date printed beside them</li>
+        </ul>
+
+<div class="cta-box">
+  <div>
+    <p class="kicker">Template · $65</p>
+    <h3>Finance Bundle: 3-Year Model + Month-End Close Toolkit</h3>
+    <p>The 36-month model and the close pack in one purchase — the plan and the monthly file it has to agree with.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/finance-bundle" rel="noopener">Get it on Gumroad · $65</a>
+    <a class="btn btn-outline btn-sm" href="https://payhip.com/b/aSB9X" rel="noopener">Buy on Payhip · $65</a>
+  </div>
+</div>
+
+        <h2>Five errors that cost the most</h2>
+        <ul>
+          <li><strong>Treating EBITDA as cash.</strong> Working capital and capex live between them, and in a growing business that gap is large.</li>
+          <li><strong>Straight-lining a hire's annual cost.</strong> Part-year hires are the most common source of an overstated first-year profit.</li>
+          <li><strong>Ignoring payment terms.</strong> A model that collects in the month of sale and pays in the month of cost is a model of a different company.</li>
+          <li><strong>One growth rate for every line.</strong> Revenue, headcount and costs do not scale together; a model that assumes they do cannot answer a question about margin.</li>
+          <li><strong>No version control.</strong> A dated tab or a short changelog on the start sheet is enough, and it is the difference between "which file did we send?" and a confident answer.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <details>
+      <summary>Runway: should it use net burn or gross burn?</summary>
+      <div class="answer"><p>Use net burn — cash out minus cash in — for a business with revenue, because gross burn overstates urgency and leads to cutting before it is needed. For a pre-revenue company the two are nearly the same. Either way, state the definition on the sheet, and show runway in months from a fixed start date so two versions of the model can be compared.</p></div>
+    </details>
+    <details>
+      <summary>What counts as break-even?</summary>
+      <div class="answer"><p>Pick one and label it: (a) contribution break-even, where gross profit covers fixed cash costs; (b) EBITDA break-even, where operating profit before interest, tax, depreciation and amortisation reaches zero; (c) cash break-even, where operating cash flow is zero after working capital and capex. The month differs between them, often by a quarter or more, and quoting the wrong one is how a model loses credibility in a diligence call.</p></div>
+    </details>
+    <details>
+      <summary>How do I switch scenarios without breaking formulas?</summary>
+      <div class="answer"><p>Keep every scenario's assumptions on one assumptions sheet in blocks, give each block a scenario name, and use INDEX/MATCH against a single toggle cell to pull the active values into the working sheets. Never duplicate the model per scenario and never hardcode a value over a formula — a hardcoded cell is how a model silently stops being a model.</p></div>
+    </details>
+    <details>
+      <summary>Why does my balance sheet not balance?</summary>
+      <div class="answer"><p>Almost always one of four things: retained earnings not linked to the P&amp;L, working capital captured in the cash flow but not in the balance sheet, capex and depreciation on different schedules, or a debt draw recorded as income. Build the check cell on day one — assets minus liabilities minus equity — and refuse to trust any output until it reads 0.00 in every month and every scenario.</p></div>
+    </details>
+  </div>
+
+        <div class="author-box">
+          <img src="../assets/img/logo-128.png" alt="" width="46" height="46">
+          <div>
+            <strong>CloseFlow Studio</strong>
+            <p>Written by a licensed US CPA who builds and reviews financial models, close packs and reporting files. The 3-year model referenced here ships with a filled sample and a blank workbook, with the balance-sheet check live.</p>
+          </div>
+        </div>
+        <p class="disclaimer">This guide is educational and does not constitute audit, tax, legal or investment advice. Definitions of runway and break-even vary by lender and investor; state the definition you are using. Sample figures are illustrative and fictional.</p>
+
+  <div class="next-reads">
+    <h2>Keep reading</h2>
+    <div class="guides">
+      <a class="guide-card" href="../guides/13-week-cash-flow-forecast-month-end-close.html">
+        
+        <div>
+          <h3>A 13-week cash flow forecast that survives month-end close</h3>
+          <p>Build a rolling 13-week cash forecast in Excel that reconciles to the close — and stops breaking every time an accrual posts.</p>
+        </div>
+        <div class="guide-meta">Cash flow · 11 min <span class="arrow">→</span></div>
+      </a>
+      <a class="guide-card" href="../guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html">
+        
+        <div>
+          <h3>ASC 842 vs IFRS 16: one lease schedule, two accounting worlds</h3>
+          <p>The same lease produces different P&amp;L under US GAAP and IFRS. Build one 48-month schedule that shows both, and a bridge your group controller can follow.</p>
+        </div>
+        <div class="guide-meta">Lease accounting · 13 min <span class="arrow">→</span></div>
+      </a>
+    </div>
+  </div>
+
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/img/logo-128.png" alt="" width="28" height="28">
+            CloseFlow Studio
+          </div>
+          <p style="margin:0 0 10px">Excel workbooks for month-end close, financial modeling, lease accounting and hospitality finance. Zero macros, tie-outs included, built by a licensed US CPA.</p>
+          <p style="margin:0;font-size:.82rem;color:#8b9ab1">Independent publisher. No trackers, no cookies, no analytics on this site.</p>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="../index.html#sox">Month-End Close &amp; Cash Flow</a></li>
+            <li><a href="../index.html#model">3-Year Financial Model</a></li>
+            <li><a href="../index.html#bundle">Finance Bundle</a></li>
+            <li><a href="../index.html#ghq">Global HQ &amp; Lease / GAAP</a></li>
+            <li><a href="../index.html#hosp">Hospitality USALI Dashboard</a></li>
+            <li><a href="../index.html#ai">AI Finance Automation Kit</a></li>
+            <li><a href="../index.html#pf">Personal Finance Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Guides</h3>
+          <ul>
+            <li><a href="../guides/13-week-cash-flow-forecast-month-end-close.html">13-week cash flow forecast</a></li>
+            <li><a href="../guides/3-year-financial-model-runway-break-even.html">3-year model, runway &amp; break-even</a></li>
+            <li><a href="../guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html">ASC 842 vs IFRS 16 lease schedule</a></li>
+            <li><a href="../guides/hotel-usali-month-end-close-revpar-gop.html">Hotel month-end close &amp; GOP</a></li>
+            <li><a href="../guides/personal-finance-net-worth-debt-payoff-excel.html">Net worth &amp; debt payoff</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Store</h3>
+          <ul>
+            <li><a href="https://closeflowstudio.gumroad.com" rel="noopener">Gumroad store</a></li>
+            <li><a href="https://payhip.com/closeflowstudio" rel="noopener">Payhip store</a></li>
+            <li><a href="https://www.pinterest.com/closeflowstudio/" rel="noopener">Pinterest</a></li>
+            <li><a href="../index.html#free">Free starter kit</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>© 2026 CloseFlow Studio. All rights reserved. Templates are licensed to one legal entity and one facility (personal finance templates: one household) per purchase; resale and redistribution are not permitted.</p>
+        <p>CloseFlow Studio is an independent publisher and is not affiliated with, endorsed by, or certified by FASB, the IFRS Foundation, HFTP, USALI, Microsoft or any hotel brand. USALI-aligned structures and industry-standard metrics are used descriptively. Nothing here is audit, tax, legal or investment advice; sample data is fictional.</p>
+        <p>Excel is a trademark of Microsoft Corporation. Google Sheets is a trademark of Google LLC.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
