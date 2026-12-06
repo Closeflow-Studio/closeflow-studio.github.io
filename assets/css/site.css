@@ -346,8 +346,10 @@ h2.plain { font-size: 1.35rem; margin: 0 0 14px; letter-spacing: -.01em; }
   body { font-size: 16px; }
   .hero { padding: 62px 0 56px; }
   section { padding: 56px 0; }
-  .site-nav { display: none; }
-  .header-inner { min-height: 62px; }
+  .site-nav { gap: 10px; }
+  .site-nav a:not(.btn) { display: none; }
+  .header-inner { min-height: 62px; gap: 12px; }
+  .site-nav .btn { padding: 9px 14px; font-size: .86rem; }
   .guide-card { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
   .guide-meta { order: 3; }
   .products { grid-template-columns: 1fr; }
