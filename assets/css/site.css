@@ -320,7 +320,7 @@ h2.plain { font-size: 1.35rem; margin: 0 0 14px; letter-spacing: -.01em; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li { margin: 0 0 9px; }
 .footer-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; margin-bottom: 12px; }
-.footer-brand img { width: 28px; height: 28px; border-radius: 6px; }
+.footer-brand img { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(201, 162, 77, .45); }
 .footer-legal { margin-top: 38px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .8rem; color: #8b9ab1; }
 .footer-legal p { margin: 0 0 8px; }
 
