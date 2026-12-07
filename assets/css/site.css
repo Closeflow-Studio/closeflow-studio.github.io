@@ -405,7 +405,7 @@ h2.plain { font-size: 1.35rem; margin: 0 0 14px; letter-spacing: -.01em; }
     content: attr(data-label); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
     color: var(--muted); font-weight: 600;
   }
-  .cmp td.cmp-prod-cell { display: block; padding: 14px 16px 11px; border-bottom: 1px solid var(--line); background: #fafbfd; }
+  .cmp td.cmp-prod-cell { display: block; padding: 14px 16px 11px; border-bottom: 1px solid var(--line); background: #fafbfd; width: auto; }
   .cmp td.cmp-prod-cell::before { content: none; }
   .cmp td.cmp-price-cell { padding-top: 11px; padding-bottom: 15px; }
   .cmp .cmp-price-wrap { align-items: flex-end; gap: 6px; }
