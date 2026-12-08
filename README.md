@@ -3,8 +3,8 @@
 Static brand site for **CloseFlow Studio** — Excel workbooks and finance guides for month-end
 close, financial modeling, lease accounting and hospitality reporting.
 
-- `index.html` — brand hub: eight product cards (Gumroad + Payhip direct links), free starter kit,
-  guide index, licence and disclaimer.
+- `index.html` — brand hub: nine product cards (Gumroad + Payhip direct links, $0 → $9 → $29 → $49 → $65),
+  free starter kit, guide index, licence and disclaimer.
 - `guides/` — five long-form English guides, each with Article + BreadcrumbList + FAQPage JSON-LD.
 - `sitemap.xml`, `robots.txt` — base URL `https://closeflow-studio.github.io/`.
 - `assets/` — stylesheet, cover images, OG images, logo and favicon.
