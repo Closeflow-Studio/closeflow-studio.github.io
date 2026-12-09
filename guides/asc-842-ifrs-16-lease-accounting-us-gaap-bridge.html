@@ -27,7 +27,7 @@
   <meta property="article:section" content="Lease accounting">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/css/site.css?v=4">
+  <link rel="stylesheet" href="../assets/css/site.css?v=6">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ASC 842 vs IFRS 16: one lease schedule, two accounting worlds", "description": "ASC 842 vs IFRS 16 compared: lease liability and ROU asset, the P&amp;L pattern of each, the US GAAP bridge, and a 48-month Excel schedule that ties out.", "inLanguage": "en", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "CloseFlow Studio", "url": "https://closeflow-studio.github.io/"}, "publisher": {"@type": "Organization", "name": "CloseFlow Studio", "url": "https://closeflow-studio.github.io/", "logo": {"@type": "ImageObject", "url": "https://closeflow-studio.github.io/assets/img/logo-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://closeflow-studio.github.io/guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html"}, "image": "https://closeflow-studio.github.io/assets/img/og-asc842-ifrs16.png", "about": {"@type": "Thing", "name": "Lease accounting"}, "keywords": "ASC 842 IFRS 16 difference, lease accounting Excel schedule, ROU asset calculation, lease liability present value, US GAAP IFRS bridge"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://closeflow-studio.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://closeflow-studio.github.io/#guides"}, {"@type": "ListItem", "position": 3, "name": "ASC 842 vs IFRS 16: one lease schedule, two accounting worlds", "item": "https://closeflow-studio.github.io/guides/asc-842-ifrs-16-lease-accounting-us-gaap-bridge.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which discount rate do I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use the rate implicit in the lease when it can be determined; otherwise use the lessee's incremental borrowing rate at commencement — the rate for a collateralised borrowing over a similar term in a similar economic environment. In practice most lessees use an IBR, and the number moves the liability materially, so document how it was set and apply it consistently, including on remeasurement."}}, {"@type": "Question", "name": "Do short leases still go on the balance sheet?", "acceptedAnswer": {"@type": "Answer", "text": "ASC 842 allows a practical expedient to keep leases of 12 months or less off the balance sheet and expense them straight-line. IFRS 16 exempts short-term leases (12 months or less) and low-value assets, but the low-value exemption is judged on the asset when new, not on its materiality to the financial statements, and it cannot be applied by class in the way many teams assume."}}, {"@type": "Question", "name": "Why is operating lease expense straight-line under US GAAP but not under IFRS?", "acceptedAnswer": {"@type": "Answer", "text": "A US GAAP operating lease produces a single straight-line lease cost in the income statement, with the ROU asset amortisation and interest effectively netted. IFRS 16 has one lessee model: every lease is a finance-style pattern — interest on the liability plus depreciation of the ROU asset — so total expense is front-loaded even though cash rent is level."}}, {"@type": "Question", "name": "How does the difference show up in a consolidation?", "acceptedAnswer": {"@type": "Answer", "text": "The group consolidates under one framework. If local books are IFRS and the parent reports US GAAP (or the reverse), the lease is a reconciling item: ROU asset, lease liability, current versus non-current split, retained earnings and the deferred tax effect all differ. Build the bridge at the lease level, with one row per lease and one column per difference, so each line is auditable."}}]}]}</script>
 </head>
 <body>
@@ -42,7 +42,7 @@
         <a href="../index.html#templates">Templates</a>
         <a href="../index.html#guides">Guides</a>
         <a href="../index.html#licence">Licence</a>
-        <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/free-month-end-close-starter" rel="noopener">Free starter kit</a>
+        <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/free-month-end-close-starter?utm_source=landing&utm_medium=site&utm_campaign=next_step_free" rel="noopener">Free starter kit</a>
       </nav>
     </div>
   </header>
@@ -167,11 +167,11 @@ Month 1, ASC 842 operating lease:
   <div>
     <p class="kicker">Template · $59</p>
     <h3>Global HQ Reporting, Lease &amp; GAAP Bridge</h3>
-    <p>Monthly HQ pack for a foreign-invested entity: local books to US GAAP bridge, 10-lease ASC 842 / IFRS 16 schedules, deferred tax and FX.</p>
+    <p>Monthly HQ pack for a foreign-invested entity: local books to US GAAP bridge, 10-lease ASC 842 / IFRS 16 schedules with journal entries and the disclosure note, deferred tax and FX.</p>
   </div>
   <div class="actions">
-    <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/global-hq-lease-gaap" rel="noopener">Get it on Gumroad · $59</a>
-    <a class="btn btn-outline btn-sm" href="https://payhip.com/b/di64S" rel="noopener">Buy on Payhip · $59</a>
+    <a class="btn btn-primary btn-sm" href="https://closeflowstudio.gumroad.com/l/global-hq-lease-gaap?utm_source=landing&utm_medium=site&utm_campaign=next_step_ghq" rel="noopener">Get it on Gumroad · $59</a>
+    <a class="btn btn-outline btn-sm" href="https://payhip.com/b/di64S?utm_source=landing&utm_medium=site&utm_campaign=next_step_ghq" rel="noopener">Buy on Payhip · $59</a>
   </div>
 </div>
 
@@ -261,6 +261,7 @@ Month 1, ASC 842 operating lease:
             <li><a href="../index.html#hosp">Hospitality USALI Dashboard</a></li>
             <li><a href="../index.html#ai">AI Finance Automation Kit</a></li>
             <li><a href="../index.html#pf">Personal Finance Dashboard</a></li>
+            <li><a href="../index.html#recon">Account Reconciliation &amp; Tie-Out</a></li>
           </ul>
         </div>
         <div>
@@ -276,8 +277,8 @@ Month 1, ASC 842 operating lease:
         <div>
           <h3>Store</h3>
           <ul>
-            <li><a href="https://closeflowstudio.gumroad.com" rel="noopener">Gumroad store</a></li>
-            <li><a href="https://payhip.com/closeflowstudio" rel="noopener">Payhip store</a></li>
+            <li><a href="https://closeflowstudio.gumroad.com?utm_source=landing&utm_medium=site&utm_campaign=store_home" rel="noopener">Gumroad store</a></li>
+            <li><a href="https://payhip.com/closeflowstudio?utm_source=landing&utm_medium=site&utm_campaign=store_home" rel="noopener">Payhip store</a></li>
             <li><a href="https://www.pinterest.com/closeflowstudio/" rel="noopener">Pinterest</a></li>
             <li><a href="../index.html#free">Free starter kit</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
