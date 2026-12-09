@@ -343,6 +343,28 @@ h2.plain { font-size: 1.35rem; margin: 0 0 14px; letter-spacing: -.01em; }
 .next-reads h2 { font-size: 1.2rem; margin: 0 0 20px; }
 .next-reads .guides { grid-template-columns: 1fr; }
 
+/* ---------- optional email opt-in (sits above the footer) ---------- */
+.lead-optin { background: var(--bg); border-top: 1px solid var(--line); }
+.lead-card {
+  display: grid; grid-template-columns: 1.6fr .4fr; gap: 34px; align-items: center;
+  background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold);
+  border-radius: 14px; padding: 30px 34px; box-shadow: var(--shadow);
+}
+.lead-card .eyebrow { color: var(--gold-ink); font-size: .72rem; letter-spacing: .12em; margin: 0 0 10px; }
+.lead-card h2 { margin: 0 0 10px; font-size: clamp(1.25rem, 2.1vw, 1.5rem); letter-spacing: -.015em; line-height: 1.25; }
+.lead-card p { margin: 0 0 10px; color: var(--muted); font-size: .96rem; max-width: 66ch; }
+.lead-card p.lead-fine { margin: 0; font-size: .86rem; color: #6d7a8d; }
+.lead-card p.lead-fine strong { color: var(--navy); font-weight: 650; }
+.lead-action { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.lead-action .btn { white-space: nowrap; }
+.lead-skip { font-size: .84rem; color: var(--muted); text-decoration: none; text-align: center; }
+.lead-skip:hover { color: var(--gold-ink); }
+@media (max-width: 900px) {
+  .lead-card { grid-template-columns: 1fr; gap: 20px; padding: 26px 22px; }
+  .lead-action { align-items: flex-start; }
+  .lead-skip { text-align: left; }
+}
+
 /* ---------- footer ---------- */
 .site-footer { background: var(--navy-3); color: #aab7cb; padding: 56px 0 34px; font-size: .9rem; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 34px; }
