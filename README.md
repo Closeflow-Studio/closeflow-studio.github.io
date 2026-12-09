@@ -1,24 +1,37 @@
 # closeflow-studio.github.io
 
-Static brand site for **CloseFlow Studio** — Excel workbooks and finance guides for month-end
-close, financial modeling, lease accounting and hospitality reporting.
+Static site for **CloseFlow Studio** — free finance calculators, Excel templates and finance
+guides for month-end close, financial modeling, lease accounting and hospitality reporting.
 
-- `index.html` — brand hub: nine product cards (Gumroad + Payhip direct links, $0 → $9 → $29 → $49 → $65),
-  free starter kit, guide index, licence and disclaimer.
-- `guides/` — five long-form English guides, each with Article + BreadcrumbList + FAQPage JSON-LD.
-- `sitemap.xml`, `robots.txt` — base URL `https://closeflow-studio.github.io/`.
-- `assets/` — stylesheet, cover images, OG images, logo and favicon.
+- `/` — brand hub: three browser-based calculators (cash runway, break-even, budget variance),
+  nine-product template catalogue with direct Gumroad and Payhip links, free starter kit and
+  guide index.
+- `/premium-templates/` — nine SKUs ($0 → $9 → $19 → $29 → $39 → $49 → $59 → $65) with both
+  storefront links and UTM tags (`utm_campaign=next_step_<key>`).
+- `/finance-resources/` — the five long-form guides.
+- `/guides/` — five published guides, kept at their original URLs with Article + BreadcrumbList
+  + FAQPage JSON-LD.
+- `/privacy.html` — permanent redirect to `/privacy-policy/` (the old published URL).
+- `sitemap.xml`, `robots.txt`, `404.html`, `googlec145b558d3303b60.html` (Search Console
+  verification), `assets/` (stylesheet, OG images, logo, favicons).
 
-No cookies, no analytics, no third-party scripts, no webfonts. The site is plain HTML and CSS and
-is served directly by GitHub Pages (`.nojekyll` is present).
+All calculator logic runs in the browser; there are no cookies, no analytics, no third-party
+scripts and no webfonts. `.nojekyll` is present so GitHub Pages serves the `_astro/` assets.
 
 ## Deploying
 
-Published as a GitHub Pages **user site** from the `main` branch, root folder, of this repository.
-GitHub requires the repository to be named `closeflow-studio.github.io` under the owner
-`Closeflow-Studio` for the site to be served at `https://closeflow-studio.github.io/`.
+Published as a GitHub Pages **user site** from the `main` branch, root folder, of this
+repository (owner `Closeflow-Studio`, repository `closeflow-studio.github.io`).
 
-## Licence
+Content is generated from the `finance-portal-v1/` Astro project in the
+`Closeflow-Studio/Closeflow-Studio` repository:
 
-Site copy and guides © CloseFlow Studio. Product screenshots and covers are the studio's own work;
-store product names and page URLs are linked, not reproduced.
+```bash
+cd finance-portal-v1
+pnpm install --frozen-lockfile
+SITE_URL=https://closeflow-studio.github.io pnpm verify   # test + check + build + verify-build
+```
+
+Then copy everything inside `dist/` (including `.nojekyll`) over this repository's root,
+commit and push to `main`. GitHub Pages rebuilds automatically; `gh api repos/Closeflow-Studio/closeflow-studio.github.io/pages`
+reports `status: built` when the new build is live.
