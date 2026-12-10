@@ -326,6 +326,9 @@ h2.plain { font-size: 1.35rem; margin: 0 0 14px; letter-spacing: -.01em; }
 .cta-box p { margin: 0; color: var(--muted); font-size: .92rem; max-width: 52ch; }
 .cta-box .actions { display: flex; flex-direction: column; gap: 8px; min-width: 190px; }
 .cta-box .price { font-size: .8rem; color: var(--muted); text-align: center; }
+.note { margin: -22px 0 34px; font-size: .9rem; color: var(--muted); }
+.note a { color: var(--gold-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.note a:hover { color: var(--navy); }
 .checklist { list-style: none; padding: 0; margin: 0 0 22px; }
 .checklist li { position: relative; padding: 0 0 10px 30px; }
 .checklist li::before {

@@ -4,10 +4,12 @@ Static site for **CloseFlow Studio** — free finance calculators, Excel templat
 guides for month-end close, financial modeling, lease accounting and hospitality reporting.
 
 - `/` — brand hub: three browser-based calculators (cash runway, break-even, budget variance),
-  nine-product template catalogue with direct Gumroad and Payhip links, free starter kit and
+  ten-product template catalogue with direct Gumroad and Payhip links, free starter kit and
   guide index.
-- `/premium-templates/` — nine SKUs ($0 → $9 → $19 → $29 → $39 → $49 → $59 → $65) with both
-  storefront links and UTM tags (`utm_campaign=next_step_<key>`).
+- `/premium-templates/` — ten SKUs ($0 → $9 → $19 → $29 → $39 → $49 → $59 → $65 → $129), with
+  both storefront links and UTM tags (`utm_campaign=next_step_<key>`). The All-Access bundle
+  leads as the best-value card; the month-end close and global HQ cards carry click-to-play
+  walkthrough posters that load nothing from YouTube until the visitor presses play.
 - `/finance-resources/` — the five long-form guides.
 - `/guides/` — five published guides, kept at their original URLs with Article + BreadcrumbList
   + FAQPage JSON-LD.
